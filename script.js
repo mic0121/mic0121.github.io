@@ -165,3 +165,86 @@
     document.addEventListener('keydown', clavier);
   }, 3000);
 })();
+
+/* =========================================================
+   22 nov. 2026 : bannière fermable + animations
+   ========================================================= */
+(function () {
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Bannière du haut : le visiteur peut la fermer (reste fermée pendant sa visite).
+     Pour l'enlever sur tout le site : dans style.css, --annonce-affichage: none; */
+  var annonce = document.getElementById('annonce');
+  if (annonce) {
+    var x = annonce.querySelector('.annonce-x');
+    if (x) x.addEventListener('click', function () {
+      annonce.classList.add('ferme');
+      try { sessionStorage.setItem('md-annonce', '1'); } catch (e) {}
+      setTimeout(function () { document.documentElement.classList.add('sans-annonce'); }, 450);
+    });
+  }
+
+  /* Étoiles : une à une */
+  document.querySelectorAll('.etoiles').forEach(function (el) {
+    var t = el.textContent.trim();
+    if (!/^★+$/.test(t)) return;
+    el.innerHTML = t.split('').map(function (c, i) {
+      return '<span class="e" aria-hidden="true" style="--i:' + i + '">' + c + '</span>';
+    }).join('');
+  });
+
+  /* Apparition au défilement */
+  var cibles = [
+    '.section-tete', '.exp-colonnes > li', '.panneau', '.secrets-vedette', '.avis-vedette',
+    '.avis-liste > li', '.avis-pied', '.clients', '.media-vedette', '.cta-final .wrap > *',
+    '.formule', '.photo-bande', '.faq > h2', '.faq-liste details', '.experience-tete', '.experience-liste > li',
+    '.intro-grille > *', '.fin-page .wrap > *', '.services-liste > li', '.artiste-portrait',
+    '.artiste-texte > *', '.yt', '.galerie button', '.contact-infos', '.formulaire', '.texte'
+  ].join(',');
+  var elements = [];
+  document.querySelectorAll(cibles).forEach(function (el) {
+    if (el.closest('.hero, .page-hero, .site-header, .reveal')) return;
+    el.classList.add('reveal');
+    /* petit décalage entre éléments voisins */
+    var freres = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal'); });
+    var i = freres.indexOf(el);
+    if (i > 0) el.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's');
+    elements.push(el);
+  });
+  var aSurveiller = elements.concat(
+    Array.prototype.slice.call(document.querySelectorAll('.trait, .etoiles'))
+  );
+
+  if (!('IntersectionObserver' in window) || reduit) {
+    aSurveiller.forEach(function (el) { el.classList.add('vu'); });
+  } else {
+    var io = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    aSurveiller.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Projecteur qui suit la souris sur les photos d'ouverture (ordinateur seulement) */
+  if (!reduit && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.hero, .page-hero:not(.page-hero-simple)').forEach(function (zone) {
+      var p = document.createElement('div');
+      p.className = 'projecteur';
+      p.setAttribute('aria-hidden', 'true');
+      (zone.querySelector('.hero-media') || zone).appendChild(p);
+      var raf = 0;
+      zone.addEventListener('mousemove', function (ev) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          var r = zone.getBoundingClientRect();
+          p.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+          p.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+          p.classList.add('actif');
+          raf = 0;
+        });
+      });
+      zone.addEventListener('mouseleave', function () { p.classList.remove('actif'); });
+    });
+  }
+})();
