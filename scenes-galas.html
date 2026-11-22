@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('md-annonce')==='1')document.documentElement.classList.add('sans-annonce')}catch(e){}</script>
+    <script>document.documentElement.classList.add('js');if(new Date()>=new Date(2027,0,1))document.documentElement.classList.add('apres-fetes');try{if(sessionStorage.getItem('md-annonce')==='1')document.documentElement.classList.add('sans-annonce')}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spectacle de mentalisme pour gala à Québec | Michael Demers</title>
@@ -75,7 +75,7 @@
 </head>
 <body>
 <header class="site-header" id="site-header">
-    <div class="annonce" id="annonce"><span>L'expérience qui transformera votre événement</span><button class="annonce-x" type="button" aria-label="Fermer l'annonce">&times;</button></div>
+    <div class="annonce" id="annonce"><a href="party-des-fetes.html" class="annonce-fetes">Temps des fêtes : encore quelques dates</a><span class="annonce-normale">L'expérience qui transformera votre événement</span><button class="annonce-x" type="button" aria-label="Fermer l'annonce">&times;</button></div>
     <nav class="nav" aria-label="Navigation principale">
         <a href="index.html" class="nav-logo" aria-label="Michael Demers, retour à l'accueil">
             <img src="images/logo-blanc.png" alt="" width="46" height="46">

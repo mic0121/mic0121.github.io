@@ -716,9 +716,6 @@ h1 em, h2 em, h3 em { font-style: italic; }
     .menu-ouvert .nav-menu-extra > * { transition-delay: .34s; }
   }
 
-  /* flèches « Découvrir » qui invitent au clic */
-  .panneau .voir svg, .secrets-vedette .voir svg { animation: pousse 2.4s ease-in-out infinite; }
-  @keyframes pousse { 0%, 100% { transform: none; } 50% { transform: translateX(4px); } }
 }
 
 /* ---------- Mobile : centrage complémentaire ---------- */
@@ -726,3 +723,15 @@ h1 em, h2 em, h3 em { font-style: italic; }
   .photo-bande figcaption, .yt-titre, .formule h3, .clients-titre, .media-vedette-texte, .cta-final { text-align: center; }
   .annonce { font-size: .76rem; padding-left: 44px; padding-right: 44px; }
 }
+
+/* Bannière : message du temps des fêtes jusqu'au 31 décembre, puis le message habituel revient tout seul
+   (la date se change dans le petit script en haut de chaque page : new Date(2027,0,1)) */
+.annonce-normale { display: none; }
+.apres-fetes .annonce-fetes { display: none; }
+.apres-fetes .annonce-normale { display: inline; }
+a.annonce-fetes { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,.35); padding-bottom: 1px; transition: border-color .25s; }
+a.annonce-fetes:hover { border-color: currentColor; }
+a.annonce-fetes::after { content: " →"; }
+
+/* Pop-up toute l'année */
+.popup-fetes-boite .popup-fetes-etoiles { color: var(--or); letter-spacing: 3px; margin-bottom: 14px; display: block; }

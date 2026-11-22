@@ -123,47 +123,55 @@
   }
 })();
 
-/* POP-UP PARTY DES FÊTES
-   S'affiche après 3 secondes, une seule fois par visite.
-   Pas affiché sur les pages party des fêtes, soumission et merci.
-   Se désactive tout seul à partir du 1er janvier 2027. */
+/* POP-UP « VÉRIFIEZ VOTRE DATE » (toute l'année)
+   S'affiche une seule fois par visite, après 15 secondes ou quand le visiteur
+   a défilé la moitié de la page (le premier des deux).
+   Pas affiché sur les pages soumission et merci. */
 (function () {
-  var FIN = new Date(2027, 0, 1);
   var page = location.pathname.split('/').pop();
-  var exclues = ['party-des-fetes.html', 'soumission.html', 'merci.html'];
-  if (new Date() >= FIN || exclues.indexOf(page) !== -1) return;
-  try { if (sessionStorage.getItem('md-popup-fetes') === '1') return; } catch (e) {}
+  if (['soumission.html', 'merci.html'].indexOf(page) !== -1) return;
+  try { if (sessionStorage.getItem('md-popup') === '1') return; } catch (e) {}
 
-  setTimeout(function () {
+  var montre = false;
+  function afficher() {
+    if (montre || document.body.classList.contains('menu-ouvert')) return;
+    montre = true;
+    window.removeEventListener('scroll', auDefilement);
     var dernierFocus = document.activeElement;
     var fond = document.createElement('div');
     fond.className = 'popup-fetes';
     fond.innerHTML =
-      '<div class="popup-fetes-boite" role="dialog" aria-modal="true" aria-labelledby="popup-fetes-titre">' +
+      '<div class="popup-fetes-boite" role="dialog" aria-modal="true" aria-labelledby="popup-titre">' +
         '<button class="popup-fetes-x" type="button" aria-label="Fermer">&times;</button>' +
-        '<p class="popup-fetes-sur">Temps des fêtes</p>' +
-        '<h2 id="popup-fetes-titre">Votre party des fêtes approche&nbsp;?</h2>' +
-        '<p>Offrez à votre équipe une soirée de mentalisme dont elle parlera longtemps.</p>' +
-        '<a class="btn btn-or" href="party-des-fetes.html">Découvrir l’animation</a>' +
-        '<button class="popup-fetes-non" type="button">Non merci</button>' +
+        '<span class="popup-fetes-etoiles" aria-label="5 étoiles sur 5">★★★★★</span>' +
+        '<h2 id="popup-titre">Un événement à l’horizon&nbsp;?</h2>' +
+        '<p>Party d’entreprise, gala, congrès ou soirée privée&nbsp;: les vendredis et samedis partent vite. Vérifiez si votre date est encore libre.</p>' +
+        '<a class="btn btn-or" href="soumission.html">Vérifier ma date</a>' +
+        '<button class="popup-fetes-non" type="button">Plus tard</button>' +
       '</div>';
     document.body.appendChild(fond);
-    try { sessionStorage.setItem('md-popup-fetes', '1'); } catch (e) {}
+    try { sessionStorage.setItem('md-popup', '1'); } catch (e) {}
     requestAnimationFrame(function () { fond.classList.add('ouvert'); });
-    fond.querySelector('.btn').focus();
+    fond.querySelector('.btn').focus({ preventScroll: true });
 
     function fermer() {
       fond.classList.remove('ouvert');
       document.removeEventListener('keydown', clavier);
       setTimeout(function () { fond.remove(); }, 250);
-      if (dernierFocus && dernierFocus.focus) dernierFocus.focus();
+      if (dernierFocus && dernierFocus.focus) dernierFocus.focus({ preventScroll: true });
     }
     function clavier(e) { if (e.key === 'Escape') fermer(); }
     fond.querySelector('.popup-fetes-x').addEventListener('click', fermer);
     fond.querySelector('.popup-fetes-non').addEventListener('click', fermer);
     fond.addEventListener('click', function (e) { if (e.target === fond) fermer(); });
     document.addEventListener('keydown', clavier);
-  }, 3000);
+  }
+  function auDefilement() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0 && window.scrollY / h > 0.5) afficher();
+  }
+  window.addEventListener('scroll', auDefilement, { passive: true });
+  setTimeout(afficher, 15000);
 })();
 
 /* =========================================================
