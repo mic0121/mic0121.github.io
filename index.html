@@ -53,8 +53,8 @@
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.11.22c">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2026.12.03">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Michael Demers | Mentaliste corporatif à Québec">
     <meta property="og:url" content="https://micdemers.com/">
@@ -68,7 +68,7 @@
     <nav class="nav" aria-label="Navigation principale">
         <a href="index.html" class="nav-logo" aria-label="Michael Demers, retour à l'accueil">
             <img src="images/logo-blanc.png" alt="" width="46" height="46">
-            <span>Michael Demers</span>
+            <span class="nav-nom">Michael Demers<small>Mentaliste</small></span>
         </a>
         <div class="nav-menu" id="nav-menu">
             <ul class="nav-liens"><li><a href="about.html">À propos</a></li><li><a href="performance.html">Services</a></li><li><a href="media.html">Média</a></li><li><a href="soumission.html">Contact</a></li></ul>
@@ -98,7 +98,15 @@
             <a href="soumission.html" class="btn btn-or">Réserver l'expérience</a>
             <a href="performance.html" class="btn btn-ligne">Voir les services</a>
         </div>
-        <a href="#avis" class="note-google hero-note"><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><span><strong>5,0 sur Google</strong> <span class="gris">· 15 avis</span></span></a>
+    </div>
+</section>
+
+<section class="stats" aria-label="En bref">
+    <div class="wrap">
+        <ul class="stats-liste">
+            <li><a href="#avis"><strong>5,0 <span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span></strong><span>Note Google · 15 avis</span></a></li>
+            <li><strong>Québec</strong><span>Lévis · Trois-Rivières · Montréal</span></li>
+        </ul>
     </div>
 </section>
 
@@ -286,7 +294,7 @@
     }, { threshold: 0.35 }).observe(v);
   });
 </script>
-<script src="script.js?v=2026.11.22c" defer></script>
+<script src="script.js?v=2026.12.03" defer></script>
 <script>
   function handleCaptchaResponse() {
     var event = new Event('captchaChange');

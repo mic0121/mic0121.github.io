@@ -256,3 +256,62 @@
     });
   }
 })();
+
+/* 3 déc. 2026 : titres découpés mot à mot (style patrickkun.com)
+   + dernier mot en italique quand le titre n'a pas déjà de mot en italique */
+(function () {
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var titres = document.querySelectorAll('.h-section, .page-hero h1, .hero h1, .cta-final h2, .fin-page h2, .faq > h2');
+
+  function italiqueDernierMot(h) {
+    if (h.querySelector('em, .trait') || h.classList.contains('display')) return;
+    var noeuds = Array.prototype.filter.call(h.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+    var t = noeuds[noeuds.length - 1];
+    if (!t || h.textContent.trim().split(/\s+/).length < 2) return;
+    var m = t.textContent.match(/^([\s\S]*\s)(\S+)(\s*)$/);
+    if (!m) return;
+    var em = document.createElement('em');
+    em.textContent = m[2];
+    t.parentNode.insertBefore(document.createTextNode(m[1]), t);
+    t.parentNode.insertBefore(em, t);
+    if (m[3]) t.parentNode.insertBefore(document.createTextNode(m[3]), t);
+    t.parentNode.removeChild(t);
+  }
+
+  function decouper(el, compteur) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/( +)/).forEach(function (bout) {
+          if (!bout) return;
+          if (/^ +$/.test(bout)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var m = document.createElement('span'); m.className = 'mot';
+          var i = document.createElement('span'); i.className = 'mot-i'; i.style.setProperty('--w', compteur.n++);
+          i.textContent = bout; m.appendChild(i); frag.appendChild(m);
+        });
+        n.parentNode.replaceChild(frag, n);
+      } else if (n.nodeType === 1) {
+        if (n.matches('.marque, .trait, br')) return;
+        if (n.matches('em, strong, a, span')) decouper(n, compteur);
+      }
+    });
+  }
+
+  titres.forEach(function (h) {
+    italiqueDernierMot(h);
+    if (reduit) return;
+    decouper(h, { n: 0 });
+    h.classList.add('decoupe');
+  });
+  if (reduit) return;
+
+  var ouverture = document.querySelectorAll('.hero .decoupe, .page-hero .decoupe');
+  setTimeout(function () { ouverture.forEach(function (h) { h.classList.add('vu'); }); }, 150);
+
+  var autres = Array.prototype.filter.call(document.querySelectorAll('.decoupe'), function (h) { return !h.closest('.hero, .page-hero'); });
+  if (!('IntersectionObserver' in window)) { autres.forEach(function (h) { h.classList.add('vu'); }); return; }
+  var io = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  autres.forEach(function (h) { io.observe(h); });
+})();

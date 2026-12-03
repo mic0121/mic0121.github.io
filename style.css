@@ -767,3 +767,160 @@ a.annonce-fetes::after { content: " →"; }
   .hero .lede { margin: 16px 0 26px; }
   .hero-note { margin-top: 22px; }
 }
+
+/* =========================================================
+   3 déc. 2026 : style inspiré de patrickkun.com
+   (titres en majuscules espacées + mot en italique, petites étiquettes,
+   boutons carrés, lignes fines, chiffres en bref, titres qui montent mot à mot)
+   Couleurs inchangées : noir et blanc.
+   Pour revenir en arrière : _ancien/2026-12-03-avant-style-patrick
+   ========================================================= */
+:root {
+  --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --ligne: rgba(255, 255, 255, .12);
+  --etiquette: .76rem;
+}
+body { font-size: 1rem; line-height: 1.75; background: #050505; }
+
+/* lueurs discrètes dans les sections (comme un projecteur au loin) */
+.section { position: relative; background-image: radial-gradient(55% 60% at 0% 0%, rgba(255,255,255,.045), transparent 70%); }
+.section-encre { background-color: #0b0b0b; background-image: radial-gradient(50% 60% at 100% 100%, rgba(255,255,255,.05), transparent 70%); }
+
+/* ---------- Titres : majuscules espacées, mot clé en italique ---------- */
+h1, h2 { font-weight: 500; text-transform: uppercase; letter-spacing: .045em; line-height: 1.04; }
+h1 em, h2 em { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--or-pale); }
+.display { font-size: clamp(2.8rem, 7.4vw, 6.2rem); letter-spacing: .035em; line-height: .98; }
+@media (min-width: 761px) { .hero h1.display { font-size: clamp(2.8rem, 6.4vw, 5.8rem); } }
+.hero h1 { max-width: 14ch; }
+.h-section { font-size: clamp(1.9rem, 4vw, 3.2rem); }
+.page-hero h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); max-width: 16ch; }
+.cta-final h2 { max-width: 18ch; }
+.lede { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+
+/* petits titres de colonnes : sans-serif en majuscules */
+.exp-colonnes h3, .experience-liste h3, .formule h3 {
+  font-family: var(--sans); font-weight: 600; text-transform: uppercase;
+  letter-spacing: .1em; font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.35;
+}
+.panneau h3, .secrets-vedette h3 { text-transform: uppercase; letter-spacing: .05em; font-weight: 500; }
+
+/* ---------- Étiquettes (petit texte au-dessus des titres) ---------- */
+.marque, .hero h1 .marque, .clients-titre, .fil, .popup-fetes-sur {
+  font-family: var(--sans); font-size: var(--etiquette); font-weight: 500;
+  text-transform: uppercase; letter-spacing: .22em; color: var(--or-pale);
+}
+.hero h1 .marque { margin-bottom: 18px; }
+.fil a { text-decoration: none; }
+
+/* ---------- En-tête ---------- */
+.nav-logo span.nav-nom { display: flex; flex-direction: column; align-items: center; font-family: var(--serif); font-size: 1.22rem; text-transform: uppercase; letter-spacing: .07em; line-height: 1.05; }
+.nav-nom small {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 5px;
+  font-family: var(--sans); font-size: .54rem; font-weight: 500; letter-spacing: .38em; color: var(--gris); padding-left: .38em;
+}
+.nav-nom small::before, .nav-nom small::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.35); }
+.nav-logo img { width: 40px; height: 40px; }
+@media (min-width: 1001px) {
+  .nav-liens a { font-size: .74rem; font-weight: 500; text-transform: uppercase; letter-spacing: .16em; }
+}
+.nav-billet { font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; }
+.site-header.est-solide { background: rgba(5, 5, 5, .9); box-shadow: 0 1px 0 var(--ligne); }
+.annonce { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 600; }
+@media (max-width: 760px) { .annonce { font-size: .64rem; letter-spacing: .1em; } }
+
+/* ---------- Boutons : carrés, en majuscules ---------- */
+.btn {
+  border-radius: 0; min-height: 52px; padding: 0 30px;
+  font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em;
+}
+.btn-sm { min-height: 42px; padding: 0 20px; font-size: .7rem; }
+.btn-ligne { border-color: rgba(255,255,255,.4); background: rgba(0,0,0,.35); }
+.btn-ligne:hover { border-color: var(--or); color: var(--noir); background: var(--or); }
+.nav-actions .btn-or { background: transparent; color: var(--or); border-color: var(--or); }
+.nav-actions .btn-or:hover { background: var(--or); color: var(--noir); }
+.media-vedette .btn-ligne { border-radius: 0; }
+
+/* liens texte : MAJUSCULES + flèche */
+.lien-or, .panneau .voir, .secrets-vedette .voir {
+  font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em;
+}
+.lien-or { border-bottom: 0; padding-bottom: 0; display: inline-flex; align-items: center; gap: 8px; }
+.lien-or::after { content: "→"; letter-spacing: 0; transition: transform .35s var(--ease); }
+.lien-or:hover::after { transform: translateX(4px); }
+p .lien-or { font-size: inherit; text-transform: none; letter-spacing: normal; display: inline; border-bottom: 1px solid var(--or-ombre); }
+p .lien-or::after { content: none; }
+
+/* ---------- Chiffres en bref (sous la photo d'accueil) ---------- */
+.stats { background: #050505; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+.stats-liste { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stats-liste li { padding: clamp(26px, 3.4vw, 40px) clamp(14px, 2vw, 28px); text-align: center; }
+.stats-liste li + li { border-left: 1px solid var(--ligne); }
+.stats-liste a { text-decoration: none; display: block; }
+.stats-liste strong { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; color: var(--craie); }
+.stats-liste strong .etoiles { display: block; font-family: var(--sans); font-size: .8rem; letter-spacing: 4px; margin-top: 6px; }
+.stats-liste li > span, .stats-liste a > span { display: block; margin-top: 10px; font-size: .68rem; font-weight: 500; text-transform: uppercase; letter-spacing: .2em; color: var(--gris); line-height: 1.6; }
+.stats-liste a:hover strong { color: var(--or-pale); }
+@media (max-width: 760px) {
+  .stats-liste { grid-template-columns: 1fr 1fr; }
+  .stats-liste li + li { border-left: 0; }
+  .stats-liste li:nth-child(even) { border-left: 1px solid var(--ligne); }
+  .stats-liste li:nth-child(n+3) { border-top: 1px solid var(--ligne); }
+}
+
+/* ---------- Listes numérotées 01, 02, 03 ---------- */
+.exp-colonnes, .experience-liste { counter-reset: num; }
+.exp-colonnes li::before, .experience-liste li::before {
+  counter-increment: num; content: "0" counter(num);
+  display: block; margin-bottom: 14px;
+  font-family: var(--serif); font-style: italic; font-size: 2.2rem; line-height: 1; color: var(--or-pale);
+}
+.exp-colonnes li, .experience-liste li { border-color: var(--ligne); }
+
+/* ---------- Cartes : coins droits, lignes fines ---------- */
+.panneau, .avis-liste li, .formule, .secrets-affiche, .teaser-video, .video-vedette, .clients-logos img,
+.popup-fetes-boite, .formulaire, .artiste-portrait img, .photo-bande img, .infolettre input.input, .infolettre input[type="email"] { border-radius: 0; }
+.panneau { border: 1px solid var(--ligne); }
+.formule { background: rgba(255,255,255,.025); border: 1px solid var(--ligne); border-top: 1px solid var(--or); }
+.faq-liste details, .footer-bas, .site-footer, .cta-final, .clients { border-color: var(--ligne); }
+
+/* ---------- Avis : grandes citations en italique ---------- */
+.avis-vedette blockquote p { font-style: italic; }
+.avis-liste li { background: transparent; border-top: 1px solid var(--ligne); padding: 24px 0 6px; }
+.avis-liste p { font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.45; color: var(--craie); }
+.avis-auteur strong { font-weight: 700; }
+
+/* ---------- Pied de page ---------- */
+.footer-col h3 { font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; font-weight: 600; }
+.footer-marque strong { text-transform: uppercase; letter-spacing: .06em; font-size: 1.25rem; }
+
+/* ---------- Titres qui montent mot à mot ---------- */
+.mot { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .06em .1em 0; margin: 0 -.06em -.1em 0; }
+.mot-i { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .decoupe .mot-i { transform: translateY(108%); transition: transform 1.05s var(--ease); transition-delay: calc(var(--w) * .07s + .05s); }
+  .js .decoupe.vu .mot-i { transform: none; }
+  /* le titre lui-même ne glisse plus en bloc : ce sont les mots qui montent */
+  .js .section-tete.reveal { transform: none; }
+}
+@media (max-width: 760px) {
+  .hero h1 { max-width: none; }
+  .hero h1.display { font-size: clamp(1.9rem, 8.4vw, 2.6rem); letter-spacing: .03em; }
+  .page-hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .stats-liste li > span, .stats-liste a > span { letter-spacing: .14em; font-size: .62rem; }
+}
+/* bande « en bref » : 3 éléments (durée de SECRETS retirée, 3 déc. 2026) */
+.stats-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .stats-liste { grid-template-columns: 1fr 1fr; }
+  .stats-liste li:first-child { grid-column: 1 / -1; }
+  .stats-liste li:nth-child(even) { border-left: 0; }
+  .stats-liste li:nth-child(3) { border-left: 1px solid var(--ligne); }
+  .stats-liste li:nth-child(n+2) { border-top: 1px solid var(--ligne); }
+}
+/* bande « en bref » : 2 éléments (100+ retiré, 3 déc. 2026) */
+.stats-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .stats-liste li:first-child { grid-column: auto; }
+  .stats-liste li:nth-child(n+2) { border-top: 0; }
+  .stats-liste li:nth-child(2) { border-left: 1px solid var(--ligne); }
+}
