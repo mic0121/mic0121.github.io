@@ -19,6 +19,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=2026.12.03">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Nicolas Gignac, magicien humoriste — première partie : Michael Demers, mentaliste",
+  "startDate": "2027-01-14T19:30:00-05:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {"@type": "Place", "name": "Le Vieux Bureau de Poste", "address": {"@type": "PostalAddress", "streetAddress": "2172, chemin du Fleuve", "addressLocality": "Lévis", "addressRegion": "QC", "postalCode": "G6W 1Y6", "addressCountry": "CA"}},
+  "image": "https://micdemers.com/images/affiche-nicolas-gignac-2027.jpg",
+  "performer": [{"@type": "Person", "name": "Nicolas Gignac"}, {"@type": "Person", "name": "Michael Demers"}],
+  "offers": {"@type": "Offer", "price": "30", "priceCurrency": "CAD", "availability": "https://schema.org/InStock"}
+}
+</script>
 </head>
 <body>
 <header class="site-header" id="site-header">
@@ -53,12 +67,44 @@
 </section>
 
 <section class="section" style="padding-top:clamp(40px,6vw,70px)" aria-labelledby="dates-titre">
-    <div class="wrap intro-grille">
-        <h2 class="h-section" id="dates-titre">À l'affiche</h2>
+    <div class="wrap">
+        <div class="section-tete"><h2 class="h-section" id="dates-titre">À l'affiche</h2></div>
         <div>
-            <!-- ÉVÉNEMENTS : remplacer ce paragraphe par les dates quand elles seront annoncées. -->
-            <p class="intro">Aucun spectacle public n'est à l'affiche pour le moment. De nouvelles dates seront annoncées bientôt.</p>
-            <p class="texte" style="margin-top:20px">Inscrivez-vous à l'infolettre ci-dessous pour être avisé en premier.</p>
+            <!-- ÉVÉNEMENTS : chaque spectacle est un <article class="evt">. data-fin = date où il disparaît tout seul (AAAA-MM-JJ, le lendemain du spectacle).
+                 Quand il n'en reste aucun, le paragraphe « Aucun spectacle » réapparaît automatiquement. -->
+            <div class="evts">
+                <article class="evt" data-fin="2027-01-15">
+                    <a href="images/affiche-nicolas-gignac-2027.jpg" class="evt-affiche" target="_blank" rel="noopener"><img src="images/affiche-nicolas-gignac-2027.jpg" alt="Affiche du spectacle de Nicolas Gignac, magicien humoriste, avec Michael Demers en première partie, le 14 janvier 2027 au Vieux Bureau de Poste à Lévis" width="900" height="1125" loading="lazy"></a>
+                    <div class="evt-texte">
+                        <p class="marque">Jeudi 14 janvier 2027 · 19 h 30</p>
+                        <h3>Nicolas Gignac <em>avec Michael Demers</em></h3>
+                        <p class="evt-role">Michael Demers en première partie du magicien humoriste Nicolas Gignac.</p>
+                        <ul class="evt-infos">
+                            <li><span>Lieu</span>Le Vieux Bureau de Poste<br>2172, chemin du Fleuve, Lévis</li>
+                            <li><span>Prix</span>30&nbsp;$ (taxes et frais inclus)</li>
+                            <li><span>Billets</span><a href="tel:+14186612508">418 661-2508</a> ou par Messenger à Nicolas Gignac</li>
+                        </ul>
+                        <div class="evt-boutons">
+                            <a href="tel:+14186612508" class="btn btn-or">Réserver mes billets</a>
+                            <a href="https://maps.google.com/?q=2172+chemin+du+Fleuve,+L%C3%A9vis,+QC+G6W+1Y6" class="btn btn-ligne" target="_blank" rel="noopener">Voir sur la carte</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="evts-vide">
+                <p class="intro">Aucun spectacle public n'est à l'affiche pour le moment. De nouvelles dates seront annoncées bientôt.</p>
+                <p class="texte" style="margin-top:20px">Inscrivez-vous à l'infolettre ci-dessous pour être avisé en premier.</p>
+            </div>
+            <script>
+              (function () {
+                var auj = new Date(), restants = 0;
+                document.querySelectorAll('.evt').forEach(function (e) {
+                  var f = (e.getAttribute('data-fin') || '').split('-');
+                  if (f.length === 3 && auj >= new Date(+f[0], +f[1] - 1, +f[2])) e.remove(); else restants++;
+                });
+                if (restants) document.querySelector('.evts-vide').style.display = 'none';
+              })();
+            </script>
         </div>
     </div>
 </section>
