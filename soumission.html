@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.12.03">
+    <link rel="stylesheet" href="style.css?v=2026.12.06">
 </head>
 <body>
 <header class="site-header est-solide toujours-solide" id="site-header">
@@ -86,7 +86,36 @@
             </ul>
         </div>
         <div class="formulaire">
-            <iframe title="Formulaire de réservation" src="https://32576e57.sibforms.com/serve/MUIFAK-i2T7RXpi4--2Z82lFGL2966X7Kfq2Cxo_PcK9Ov6wscU8XkWPIXHcrLeXR8qgTkJBpM-KnrU6BDQpbcmDxsI44HahjkhRz1FTHhA626fAeTPuSo6b3GklFUn3TT-9reAccKhr6PSnaY2tQExP6Qg60t7FgwoxZZIJDhHcmeGZ5uue1h_8Th8_7Afd4GiWdDHaecog7El7eA=="></iframe>
+            <!-- Formulaire Web3Forms : les demandes arrivent directement dans contact@micdemers.com -->
+            <form class="form-resa" id="form-resa" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="2e6de83e-050c-4600-903d-6a5e0622419c">
+                <input type="hidden" name="subject" value="Nouvelle demande de réservation — micdemers.com">
+                <input type="hidden" name="from_name" value="Site micdemers.com">
+                <input type="hidden" name="redirect" value="https://micdemers.com/merci.html">
+                <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <h2 class="form-titre">Réserver une date</h2>
+
+                <div class="form-rangee">
+                    <label class="champ"><span>Prénom *</span><input type="text" name="Prénom" autocomplete="given-name" required></label>
+                    <label class="champ"><span>Nom *</span><input type="text" name="Nom" autocomplete="family-name" required></label>
+                </div>
+                <div class="form-rangee">
+                    <label class="champ"><span>Courriel *</span><input type="email" name="email" autocomplete="email" required></label>
+                    <label class="champ"><span>Téléphone</span><input type="tel" name="Téléphone" autocomplete="tel" placeholder="418 555-1234"></label>
+                </div>
+                <div class="form-rangee">
+                    <label class="champ"><span>Date de l'événement</span><input type="date" name="Date de l'événement"></label>
+                    <label class="champ"><span>Nombre d'invités</span><input type="number" name="Nombre d'invités" min="1" inputmode="numeric"></label>
+                </div>
+                <label class="champ"><span>Lieu (ville ou salle)</span><input type="text" name="Lieu" placeholder="Ex. : Québec, Château Frontenac"></label>
+                <label class="champ"><span>Parlez-nous de votre événement</span><textarea name="Message" rows="5" placeholder="Type d'événement, horaire, ce que vous aimeriez vivre…"></textarea></label>
+
+                <label class="case"><input type="checkbox" id="infolettre-case"><span>Je souhaite m'abonner à l'infolettre et recevoir des offres exclusives.</span></label>
+
+                <button type="submit" class="btn btn-or form-envoyer">Envoyer</button>
+                <p class="form-statut" id="form-statut" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </div>
 </section>
@@ -121,6 +150,6 @@
         </div>
     </div>
 </footer>
-<script src="script.js?v=2026.12.03" defer></script>
+<script src="script.js?v=2026.12.06" defer></script>
 </body>
 </html>

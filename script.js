@@ -315,3 +315,50 @@
   }, { threshold: 0.2 });
   autres.forEach(function (h) { io.observe(h); });
 })();
+
+/* FORMULAIRE DE RÉSERVATION (Web3Forms)
+   Envoie la demande à contact@micdemers.com, puis redirige vers merci.html.
+   Si la case « infolettre » est cochée, le courriel est aussi ajouté à la liste Brevo
+   (même liste que le formulaire d'infolettre de l'accueil).
+   Sans JavaScript, le formulaire fonctionne quand même (sans l'ajout à l'infolettre). */
+(function () {
+  var form = document.getElementById('form-resa');
+  if (!form) return;
+  var statut = document.getElementById('form-statut');
+  var bouton = form.querySelector('button[type="submit"]');
+  var BREVO_INFOLETTRE = 'https://32576e57.sibforms.com/serve/MUIFAECYVCJ2LcJBpLlEAFoaHfP8jk5oYb_zzt1dds2iWNUTccKRmxiBGg-Npz5aEV7OJ1nGtKqzxUhFHZPSaqaMjpLCBS2rtwPxRdTrXUy4H2Oy3_tSVPAxqRoyLue9-IIXSO4GhKlpQHfoR124GYJEl-emQzuaWbpmv9QiPKl42MHBirEknoZhFIyTE7kIL4xcvC7yv3J6eJslWA==';
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    bouton.disabled = true;
+    bouton.textContent = 'Envoi…';
+    statut.textContent = '';
+
+    var donnees = new FormData(form);
+    var courriel = donnees.get('email');
+    var infolettre = document.getElementById('infolettre-case');
+    donnees.set('Infolettre', infolettre && infolettre.checked ? 'Oui' : 'Non');
+
+    var abonnement = Promise.resolve();
+    if (infolettre && infolettre.checked) {
+      var b = new FormData();
+      b.append('EMAIL', courriel);
+      b.append('email_address_check', '');
+      b.append('locale', 'fr');
+      b.append('html_type', 'simple');
+      abonnement = fetch(BREVO_INFOLETTRE, { method: 'POST', mode: 'no-cors', body: b }).catch(function () {});
+    }
+
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: donnees, headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.success) throw new Error(res.message || 'Erreur');
+        return abonnement.then(function () { location.href = 'merci.html'; });
+      })
+      .catch(function () {
+        bouton.disabled = false;
+        bouton.textContent = 'Envoyer';
+        statut.innerHTML = 'Oups, le message n\'a pas pu être envoyé. Réessayez ou écrivez à <a href="mailto:contact@micdemers.com">contact@micdemers.com</a>.';
+      });
+  });
+})();

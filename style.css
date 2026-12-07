@@ -945,3 +945,28 @@ p .lien-or::after { content: none; }
   .evt-texte { text-align: center; }
   .evt-boutons { justify-content: center; }
 }
+
+/* ---------- Formulaire de réservation (Web3Forms) ---------- */
+.form-resa { padding: clamp(26px, 4vw, 48px); display: grid; gap: 22px; }
+.form-titre { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 4px; }
+.form-rangee { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.champ { display: grid; gap: 8px; }
+.champ span { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+.champ input, .champ textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--craie);
+  background: var(--noir); border: 1px solid var(--ligne, var(--fumee)); border-radius: 0;
+  padding: 14px 16px; transition: border-color .25s; -webkit-appearance: none; appearance: none;
+}
+.champ textarea { resize: vertical; min-height: 140px; }
+.champ input::placeholder, .champ textarea::placeholder { color: var(--gris-sombre); }
+.champ input:focus, .champ textarea:focus { outline: none; border-color: var(--or); }
+.champ input[type="date"] { color-scheme: dark; min-height: 52px; }
+.case { display: flex; gap: 12px; align-items: flex-start; color: var(--gris); font-size: .95rem; cursor: pointer; }
+.case input { width: 18px; height: 18px; margin-top: 4px; accent-color: #fff; flex-shrink: 0; }
+.form-envoyer { justify-self: start; min-width: 200px; }
+.form-envoyer:disabled { opacity: .6; cursor: wait; transform: none; }
+.form-statut { color: var(--gris); font-size: .95rem; }
+.form-statut:empty { display: none; }
+.form-statut a { color: var(--craie); }
+.piege { display: none !important; }
+@media (max-width: 600px) { .form-rangee { grid-template-columns: 1fr; } .form-envoyer { justify-self: stretch; } }
