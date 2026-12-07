@@ -973,3 +973,19 @@ p .lien-or::after { content: none; }
 /* Formulaire sans cadre : il flotte directement sur la page */
 .formulaire { background: none; border: 0; overflow: visible; }
 .form-resa { padding: 0; }
+
+/* ---------- Page soumission : processus en 5 étapes ---------- */
+.contact-infos .h-section { margin-bottom: 34px; }
+.processus { list-style: none; counter-reset: etape; display: grid; gap: 24px; }
+.processus li { counter-increment: etape; position: relative; padding-left: 54px; color: var(--gris); line-height: 1.6; }
+.processus li::before {
+  content: counter(etape, decimal-leading-zero); position: absolute; left: 0; top: 1px;
+  font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--craie); line-height: 1.2;
+}
+.processus li strong { display: block; color: var(--craie); font-weight: 600; margin-bottom: 2px; }
+.processus-courriel { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--ligne, var(--fumee)); color: var(--gris); font-size: .95rem; }
+.processus-courriel a { color: var(--craie); }
+.form-titre { text-align: center; }
+@media (max-width: 860px) {
+  .processus { max-width: 440px; margin: 0 auto; text-align: left; }
+}
