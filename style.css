@@ -970,3 +970,6 @@ p .lien-or::after { content: none; }
 .form-statut a { color: var(--craie); }
 .piege { display: none !important; }
 @media (max-width: 600px) { .form-rangee { grid-template-columns: 1fr; } .form-envoyer { justify-self: stretch; } }
+/* Formulaire sans cadre : il flotte directement sur la page */
+.formulaire { background: none; border: 0; overflow: visible; }
+.form-resa { padding: 0; }
