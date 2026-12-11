@@ -989,3 +989,6 @@ p .lien-or::after { content: none; }
 @media (max-width: 860px) {
   .processus { max-width: 440px; margin: 0 auto; text-align: left; }
 }
+
+/* Tuile « et plus encore… » après les logos clients */
+.clients-plus { display: inline-flex; align-items: center; height: 76px; padding: 0 22px; border: 1px solid var(--ligne); box-sizing: border-box; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--gris); white-space: nowrap; }
