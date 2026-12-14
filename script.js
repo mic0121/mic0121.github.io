@@ -362,3 +362,11 @@
       });
   });
 })();
+
+
+/* 14 déc. 2026 : année du pied de page mise à jour toute seule */
+(function () {
+  var a = new Date().getFullYear();
+  if (a < 2027) a = 2027;
+  document.querySelectorAll('.annee').forEach(function (e) { e.textContent = a; });
+})();
