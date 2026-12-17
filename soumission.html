@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.12.14">
+    <link rel="stylesheet" href="style.css?v=2026.12.17">
 </head>
 <body>
 <header class="site-header est-solide toujours-solide" id="site-header">
@@ -78,11 +78,11 @@
             <p class="fil"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>Réserver ou contacter</p>
             <h1 class="h-section">Votre événement</h1>
             <ol class="processus">
-                <li><strong>Contact</strong>Remplissez le formulaire et parlez-nous de votre événement.</li>
-                <li><strong>Appel découverte</strong>On discute de vos besoins, de vos invités et de votre budget.</li>
-                <li><strong>Soumission sur mesure</strong>Vous recevez une offre adaptée à votre événement.</li>
-                <li><strong>Confirmation</strong>Une fois l'offre acceptée, un contrat réserve votre date.</li>
-                <li><strong>Préparation</strong>Un dernier appel avant le jour J pour que tout soit parfait.</li>
+                <li><strong>Contact</strong> Remplissez le formulaire et parlez-nous de votre événement.</li>
+                <li><strong>Appel découverte</strong> On discute de vos besoins, de vos invités et de votre budget.</li>
+                <li><strong>Soumission sur mesure</strong> Vous recevez une offre adaptée à votre événement.</li>
+                <li><strong>Confirmation</strong> Une fois l'offre acceptée, un contrat réserve votre date.</li>
+                <li><strong>Préparation</strong> Un dernier appel avant le jour J pour que tout soit parfait.</li>
             </ol>
             <p class="processus-courriel">Vous préférez écrire directement? <a href="mailto:contact@micdemers.com">contact@micdemers.com</a></p>
         </div>
@@ -106,11 +106,28 @@
                     <label class="champ"><span>Téléphone</span><input type="tel" name="Telephone" autocomplete="tel" placeholder="XXX XXX-XXXX"></label>
                 </div>
                 <div class="form-rangee">
+                    <label class="champ"><span>Type d'événement</span><select name="Type_evenement">
+                        <option value="" selected disabled>Choisir…</option>
+                        <option>Événement corporatif / Congrès / Gala</option>
+                        <option>Party des fêtes d'entreprise</option>
+                        <option>Soirée privée &amp; VIP / Anniversaire</option>
+                        <option>Mariage</option>
+                        <option>Autre</option>
+                    </select></label>
+                    <label class="champ"><span>Formule souhaitée</span><select name="Formule">
+                        <option value="" selected disabled>Choisir…</option>
+                        <option>Spectacle SECRETS</option>
+                        <option>Mentalisme en déambulatoire (cocktail)</option>
+                        <option>Expérience complète (Cocktail VIP + Spectacle)</option>
+                        <option>Je ne sais pas encore</option>
+                    </select></label>
+                </div>
+                <div class="form-rangee">
                     <label class="champ"><span>Date de l'événement</span><input type="date" name="Date"></label>
                     <label class="champ"><span>Nombre d'invités</span><input type="number" name="Invites" min="1" inputmode="numeric"></label>
                 </div>
                 <label class="champ"><span>Lieu (ville ou salle)</span><input type="text" name="Lieu" placeholder="Ex. : Québec, Château Frontenac"></label>
-                <label class="champ"><span>Parlez-nous de votre événement</span><textarea name="Message" rows="5" placeholder="Type d'événement, horaire, ce que vous aimeriez vivre…"></textarea></label>
+                <label class="champ"><span>Parlez-nous de votre événement</span><textarea name="Message" rows="5" placeholder="Horaire, déroulement de la soirée, ce que vous aimeriez vivre…"></textarea></label>
 
                 <label class="case"><input type="checkbox" id="infolettre-case"><span>Je souhaite m'abonner à l'infolettre et recevoir des offres exclusives.</span></label>
 
