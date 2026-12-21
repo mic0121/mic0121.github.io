@@ -724,8 +724,8 @@ h1 em, h2 em, h3 em { font-style: italic; }
   .annonce { font-size: .76rem; padding-left: 44px; padding-right: 44px; }
 }
 
-/* Bannière : message du temps des fêtes jusqu'au 31 décembre, puis le message habituel revient tout seul
-   (la date se change dans le petit script en haut de chaque page : new Date(2027,0,1)) */
+/* Bannière : message « Réservez 2027 » jusqu’au 31 décembre 2027, puis le message habituel revient tout seul
+   (la date se change dans le petit script en haut de chaque page : new Date(2028,0,1)) */
 .annonce-normale { display: none; }
 .apres-fetes .annonce-fetes { display: none; }
 .apres-fetes .annonce-normale { display: inline; }
