@@ -999,3 +999,8 @@ p .lien-or::after { content: none; }
 
 /* Tuile « et plus encore… » après les logos clients */
 .clients-plus { display: inline-flex; align-items: center; height: 76px; padding: 0 22px; border: 1px solid var(--ligne); box-sizing: border-box; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--gris); white-space: nowrap; }
+
+/* Bande de logos clients en haut de l'accueil (crédibilité avant les offres) */
+.clients-bande { padding: clamp(34px, 4.5vw, 54px) 0; border-bottom: 1px solid var(--ligne); }
+.clients-bande .clients { margin-top: 0; padding-top: 0; border-top: 0; text-align: center; }
+.clients-bande .clients-logos { justify-content: center; }
