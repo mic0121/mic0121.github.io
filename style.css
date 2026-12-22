@@ -1004,3 +1004,47 @@ p .lien-or::after { content: none; }
 .clients-bande { padding: clamp(34px, 4.5vw, 54px) 0; border-bottom: 1px solid var(--ligne); }
 .clients-bande .clients { margin-top: 0; padding-top: 0; border-top: 0; text-align: center; }
 .clients-bande .clients-logos { justify-content: center; }
+
+/* =====================================================================
+   22 déc. 2026 : trois formules (scène, déambulatoire, soirée complète)
+   ===================================================================== */
+.panneau .marque { margin-bottom: 12px; letter-spacing: .16em; }
+.panneau::after { background: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.72) 38%, rgba(0,0,0,.05) 78%); }
+
+.format { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--ligne); scroll-margin-top: 110px; }
+.format:first-child { border-top: 0; padding-top: 0; }
+.format:last-child { padding-bottom: 0; }
+.format > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.85); }
+.format h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin-bottom: 18px; }
+.format p { color: var(--gris); max-width: 60ch; }
+.format .format-note { margin-top: 22px; font-size: .95rem; }
+.durees { margin-top: 26px; border-top: 1px solid var(--ligne); }
+.durees > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--ligne); }
+.durees dt { font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; color: var(--craie); }
+.durees dd { color: var(--gris); }
+.durees .lien-or { white-space: nowrap; }
+.format-points { list-style: none; display: grid; gap: 12px; margin-top: 22px; }
+.format-points li { position: relative; padding-left: 26px; color: rgba(243,242,239,.82); }
+.format-points li::before { content: ""; position: absolute; left: 0; top: .85em; width: 12px; height: 1px; background: var(--or); }
+
+.types-liste { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.types-liste a { display: flex; flex-direction: column; height: 100%; padding: 28px 24px; border: 1px solid var(--ligne); text-decoration: none; transition: border-color .3s; }
+.types-liste a:hover, .types-liste a:focus-visible { border-color: var(--or); }
+.types-liste h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.types-liste p { color: var(--gris); font-size: .98rem; margin-bottom: 20px; }
+.types-liste svg { width: 20px; height: 20px; margin-top: auto; color: var(--or); }
+@media (max-width: 1000px) { .types-liste { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .format { grid-template-columns: 1fr; scroll-margin-top: 90px; }
+  .format > img { aspect-ratio: 4 / 3; }
+  .durees > div { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .durees dt { font-size: 1.15rem; }
+}
+@media (max-width: 520px) { .types-liste { grid-template-columns: 1fr; } }
+/* cartes de l'accueil : la photo reste dégagée au-dessus du texte */
+@media (min-width: 901px) { .panneau h3 { font-size: clamp(1.45rem, 2.5vw, 2.2rem); } }
+@media (max-width: 900px) {
+  .panneau { min-height: 520px; }
+  .panneau img { height: 62%; }
+  .panneau::after { background: linear-gradient(to top, var(--charbon) 0%, var(--charbon) 38%, rgba(23,23,23,.6) 50%, rgba(0,0,0,0) 66%); }
+}
