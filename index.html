@@ -54,7 +54,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.12.22">
+    <link rel="stylesheet" href="style.css?v=2026.12.24">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Michael Demers | Mentaliste corporatif à Québec">
     <meta property="og:url" content="https://micdemers.com/">
@@ -157,23 +157,20 @@
         <div class="panneaux">
             <a href="performance.html#scene" class="panneau">
                 <img src="images/gala.jpg" alt="Michael Demers sur scène lors d'un gala" loading="lazy" style="object-position:30% 50%">
-                <span class="marque">15, 30 ou 45 min</span>
                 <h3>Spectacle sur scène</h3>
                 <p>Toute la salle vit le même moment&nbsp;: après le souper, en congrès ou pendant un gala.</p>
-                <span class="voir">Voir les durées <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+                <span class="voir">Voir le spectacle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
             </a>
             <a href="performance.html#deambulatoire" class="panneau">
                 <img src="images/cocktail-gala.jpg" alt="Michael Demers fait du mentalisme avec une invitée lors d’un cocktail corporatif" loading="lazy" style="object-position:36% 35%">
-                <span class="marque">1 h ou plus</span>
                 <h3>Déambulatoire</h3>
                 <p>Au cocktail ou au 5 à 7, Michael va de groupe en groupe. Sans micro ni estrade.</p>
                 <span class="voir">Voir le déambulatoire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
             </a>
             <a href="performance.html#soiree-complete" class="panneau">
                 <img src="images/closeup-table.jpg" alt="Michael Demers fait du mentalisme de proximité à la table d’un groupe, qui réagit en riant" loading="lazy" style="object-position:56% 50%">
-                <span class="marque">Déambulatoire + scène</span>
                 <h3>Soirée complète</h3>
-                <p>Il brise la glace au cocktail, puis réunit tout le monde devant la scène.</p>
+                <p>Déambulatoire et scène&nbsp;: il brise la glace au cocktail, puis réunit tout le monde devant la scène.</p>
                 <span class="voir">Voir la soirée complète <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
             </a>
         </div>
@@ -289,12 +286,40 @@
 </footer>
 <div class="cta-mobile" id="cta-mobile"><a href="soumission.html" class="btn btn-or">Réserver</a></div>
 <script>
-  /* Vidéo « Voyez-le en action » : joue seule quand elle est visible */
+  /* Vidéo « Voyez-le en action » : se charge un peu avant d'arriver à l'écran, joue quand elle est
+     visible et réessaie si le navigateur a bloqué ou raté le départ (24 déc. 2026) */
   document.querySelectorAll('.media-vedette-video').forEach(function (v) {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cadre = v.closest('.media-vedette');
+    var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var visible = false;
+    v.muted = true; v.defaultMuted = true;
+    function jouer() {
+      if (!v.paused) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function siVisible() { if (visible && !reduit && !document.hidden) jouer(); }
+
+    /* au survol ou au toucher : départ garanti */
+    cadre.addEventListener('pointerenter', jouer);
+    cadre.addEventListener('click', jouer);
+
+    if (!('IntersectionObserver' in window)) { visible = true; siVisible(); return; }
+    var avance = new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) return;
+      avance.disconnect();
+      if (v.preload !== 'auto') { v.preload = 'auto'; if (v.paused) v.load(); }
+    }, { rootMargin: '800px 0px' });
+    avance.observe(cadre);
     new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else { v.pause(); }
-    }, { threshold: 0.35 }).observe(v);
+      visible = e[e.length - 1].isIntersecting;
+      if (visible) siVisible(); else v.pause();
+    }, { threshold: 0.15 }).observe(cadre);
+
+    v.addEventListener('canplay', siVisible);
+    document.addEventListener('visibilitychange', siVisible);
+    window.addEventListener('pageshow', siVisible);
+    ['touchend', 'click', 'keydown'].forEach(function (t) { document.addEventListener(t, siVisible, { passive: true }); });
   });
 </script>
 <script src="script.js?v=2026.12.14" defer></script>

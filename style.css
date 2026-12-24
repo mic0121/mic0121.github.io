@@ -1048,3 +1048,38 @@ p .lien-or::after { content: none; }
   .panneau img { height: 62%; }
   .panneau::after { background: linear-gradient(to top, var(--charbon) 0%, var(--charbon) 38%, rgba(23,23,23,.6) 50%, rgba(0,0,0,0) 66%); }
 }
+
+/* =====================================================================
+   24 déc. 2026 : petits ajustements
+   Pour revenir en arrière : _ancien/2026-12-24-avant-ajustements
+   ===================================================================== */
+
+/* ---------- Boutons arrondis (pour revenir aux carrés : --rayon-bouton: 0) ---------- */
+:root { --rayon-bouton: 999px; }
+.btn, .media-vedette .btn-ligne { border-radius: var(--rayon-bouton); }
+.infolettre input.input, .infolettre input[type="email"] { border-radius: var(--rayon-bouton); }
+
+/* ---------- Photo d'accueil : lent zoom arrière à l'ouverture ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { transform-origin: 62% 35%; animation: zoom-arriere 7s cubic-bezier(.16, .6, .3, 1) both; }
+  @keyframes zoom-arriere { from { transform: scale(1.22); } to { transform: none; } }
+}
+
+/* ---------- « Voyez-le en action » : plus petit, centré ---------- */
+.media-vedette { max-width: 860px; margin-left: auto; margin-right: auto; min-height: 0; }
+.media-vedette .h-section { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.media-vedette-texte { padding: clamp(24px, 3.5vw, 44px); }
+.media-vedette-texte .texte { margin: 10px 0 22px; }
+@media (max-width: 760px) {
+  .media-vedette { aspect-ratio: 1 / 1; }
+  .media-vedette-texte .texte { margin-left: auto; margin-right: auto; }
+}
+
+/* ---------- Menu : fond opaque quand on a défilé ----------
+   Le flou (backdrop-filter) de l'en-tête coinçait le menu mobile dans la hauteur de la barre :
+   les liens s'affichaient directement par-dessus la page. */
+.site-header.est-solide { background: rgba(5, 5, 5, .97); }
+@media (max-width: 1000px) {
+  .site-header.est-solide { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav-menu { background: #000; }
+}
